@@ -279,8 +279,15 @@ def generate_waypoints(points, prefix: str, step_size: float, distance_method: s
                 break
             fraction = distance_into_segment / segment_distance
             lat, lon, ele = interpolate_point(p1, p2, fraction)
+            marker_distance_km = int(next_marker_distance / 1000)
             waypoints.append(
-                create_waypoint(lat, lon, ele, f'{prefix}_KM{km_index:02d}', f'{km_index} km Marker')
+                create_waypoint(
+                    lat,
+                    lon,
+                    ele,
+                    f'{prefix}_KM{marker_distance_km:02d}',
+                    f'{marker_distance_km} km Marker',
+                )
             )
             km_index += 1
             next_marker_distance = km_index * step_meters
